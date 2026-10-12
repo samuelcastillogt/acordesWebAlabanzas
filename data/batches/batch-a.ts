@@ -1,0 +1,310 @@
+// Batch A: Spanish-language worship classics. Chords per section only, no lyrics.
+// Progressions cross-checked against public charts (Ultimate Guitar, LaCuerda) in Oct 2026;
+// `about` and `tips` are original text.
+
+import type { Artist, SongEntry } from "@/lib/catalog";
+
+const REVIEWED = "2026-10-12";
+
+export const ARTISTS_A: Artist[] = [
+  { slug: "alex-campos", name: "Alex Campos", country: "Colombia", about: "Cantautor colombiano que mezcla balada pop, rock suave y ritmos latinos. Sus canciones cuentan historias personales con progresiones sencillas en Do y La menor, muy agradecidas en guitarra." },
+  { slug: "marcela-gandara", name: "Marcela Gándara", country: "México", about: "Cantante mexicana de baladas de adoración. Sus arreglos se apoyan en acordes suspendidos y en melodías amplias que lucen mucho con piano y guitarra acústica." },
+  { slug: "danilo-montero", name: "Danilo Montero", country: "Costa Rica", about: "Líder de adoración costarricense con décadas de repertorio congregacional. Alterna cantos de celebración muy directos con baladas de armonía más elaborada." },
+  { slug: "juan-carlos-alvarado", name: "Juan Carlos Alvarado", country: "Guatemala", about: "Cantante guatemalteco conocido por sus cantos de celebración de sabor festivo, ideales para abrir un culto con palmas y percusión." },
+];
+
+export const SONGS_A: SongEntry[] = [
+  {
+    slug: "enciende-una-luz", title: "Enciende una luz", originalTitle: null, artistSlug: "marcos-witt",
+    writers: [], year: null,
+    originalKey: "G", chartKey: "G", timeSignature: "4/4", bpm: null,
+    sections: [
+      { label: "Verso", chords: ["G", "Am7", "D", "G", "Am7", "D", "G"], repeat: 2 },
+      { label: "Coro", chords: ["Em7", "A9", "C", "D", "Em7", "A9", "C", "D", "F", "C/E", "Eb", "Bb", "F", "C/E", "D", "G/B", "C", "D"] },
+      { label: "Final", chords: ["E9", "A", "Bm7", "E", "A", "Bm7", "E", "A", "Bb", "Cm7", "Eb", "Bb"] },
+    ],
+    themes: ["fe"],
+    about: "El verso es un ida y vuelta tranquilo entre I, ii y V en Sol, pero el coro se sale de la tonalidad: pasa por A9 (II mayor) y luego por F, Eb y Bb, acordes prestados que le dan un color épico. Al final la canción sube de tono dos veces, primero a La y luego a Si bemol.",
+    tips: [
+      "Ensaya aparte el tramo F – C/E – Eb – Bb: es el único momento con cejillas y donde la banda suele perderse.",
+      "Las modulaciones finales funcionan mejor si el bajo marca con claridad el acorde de paso (E9 para ir a La).",
+      "Si la congregación no conoce el final, puedes quedarte en Sol y repetir el coro sin modular.",
+    ],
+    updatedAt: REVIEWED,
+  },
+  {
+    slug: "cuan-bello-es-el-senor", title: "Cuán bello es el Señor", originalTitle: null, artistSlug: "marcos-witt",
+    writers: [], year: 1991,
+    originalKey: "D", chartKey: "D", timeSignature: "4/4", bpm: null,
+    sections: [
+      { label: "Verso", chords: ["D", "B7", "Em", "A", "D", "B7", "Em", "A7", "D"] },
+      { label: "Coro", chords: ["D7", "G", "A", "F#m", "B7", "Em", "A", "D"], repeat: 2 },
+    ],
+    themes: ["adoracion", "jubilo"],
+    about: "Un clásico de la adoración en vivo de los noventa, construido sobre círculos de quintas: B7 lleva a Em (dominante secundaria del ii) y A7 devuelve a Re. En el coro, el D7 empuja hacia el IV y abre la frase con mucha luz.",
+    tips: [
+      "B7 y D7 son la clave del sonido: no los cambies por Bm o D, porque pierden el impulso hacia el siguiente acorde.",
+      "Funciona a tempo medio con rasgueo de balada o un poco más rápido como canto de celebración.",
+      "Si hay principiantes, el F#m del coro puede tocarse como D/F# sin que se note mucho.",
+    ],
+    updatedAt: REVIEWED,
+  },
+  {
+    slug: "dios-de-pactos", title: "Dios de pactos", originalTitle: null, artistSlug: "marcos-witt",
+    writers: [], year: 2003,
+    originalKey: "A", chartKey: "A", timeSignature: "4/4", bpm: null,
+    sections: [
+      { label: "Verso", chords: ["A", "D", "A", "Bm", "A", "E", "A", "D", "A", "Bm", "A", "E", "A"], repeat: 2 },
+      { label: "Puente", chords: ["F", "G", "C", "G/B", "Am", "Em", "F", "G", "C", "G/B", "Am", "Em", "F", "Dm", "E"] },
+      { label: "Final", chords: ["A", "D", "A", "Bm", "A", "E", "A"] },
+    ],
+    themes: ["fe", "gratitud"],
+    about: "La parte principal es muy diatónica en La (I, IV, ii y V), pero el puente cambia de mundo: F, G y C son acordes de La menor prestados, y el bajo baja C – B – A antes de volver por E, el dominante, al tono mayor.",
+    tips: [
+      "Haz que el bajo toque con claridad C – G/B – Am en el puente: esa línea descendente es lo que sostiene el cambio de color.",
+      "Prepara la vuelta desde E con un pequeño crescendo para que el regreso a La suene a respuesta.",
+      "Con formas abiertas suena bien con Aadd9 y Dadd9 en lugar de A y D.",
+    ],
+    updatedAt: REVIEWED,
+  },
+  {
+    slug: "hermoso-eres", title: "Hermoso eres", originalTitle: null, artistSlug: "marcos-witt",
+    writers: [], year: null,
+    originalKey: "A", chartKey: "A", timeSignature: "4/4", bpm: null,
+    sections: [
+      { label: "Intro", chords: ["D", "E", "A", "D", "E", "F#m", "D", "E"] },
+      { label: "Verso", chords: ["A", "Dmaj7", "E", "A", "Dmaj7", "E", "F#m", "D", "Bm7", "E"], repeat: 2 },
+      { label: "Coro", chords: ["A", "C#m7", "D", "E", "A", "C#m7", "D", "E", "Bm7", "E", "Bm7", "A/C#", "D", "E"], repeat: 2 },
+      { label: "Final", chords: ["Bm7", "A/C#", "D", "E", "A"] },
+    ],
+    themes: ["adoracion"],
+    about: "Balada de adoración en La con un coro que sube grado a grado (I – iii – IV – V). El Dmaj7 del verso suaviza el IV, y el giro Bm7 – A/C# – D – E del final hace que el bajo suba paso a paso hasta el dominante.",
+    tips: [
+      "Arpegia el verso y deja el rasgueo completo para el coro.",
+      "El C#m7 se puede tocar en el cuarto traste sin cejilla completa (x4242x) para no perder fluidez.",
+      "Buena canción para pasar de la alabanza a la adoración si la anterior está en La o en Mi.",
+    ],
+    updatedAt: REVIEWED,
+  },
+  {
+    slug: "somos-el-pueblo-de-dios", title: "Somos el pueblo de Dios", originalTitle: null, artistSlug: "marcos-witt",
+    writers: [], year: null,
+    originalKey: "G", chartKey: "G", timeSignature: "4/4", bpm: null,
+    sections: [
+      { label: "Verso", chords: ["G", "Em", "C", "Am", "D", "G", "C", "G"], repeat: 2 },
+      { label: "Coro", chords: ["C", "F", "C", "G", "Em", "D", "G", "C", "G", "G7", "C", "F", "C", "Em", "D", "G", "C", "G"], repeat: 2 },
+    ],
+    themes: ["jubilo", "fe"],
+    about: "El verso es el clásico I – vi – IV – ii – V en Sol, y el coro sorprende con el F, un séptimo grado rebajado que le da un aire de himno de celebración. El G7 a mitad del coro funciona como dominante del IV para relanzar la segunda frase.",
+    tips: [
+      "Tócala a tempo alegre con rasgueo de corcheas y bombo marcando los cuatro tiempos.",
+      "El F con cejilla puede reemplazarse por Fmaj7 abierto (xx3210) si cuesta en tempo rápido.",
+      "Es buena para abrir el culto: la congregación aprende el coro en una vuelta.",
+    ],
+    updatedAt: REVIEWED,
+  },
+  {
+    slug: "mi-universo", title: "Mi universo", originalTitle: null, artistSlug: "jesus-adrian-romero",
+    writers: ["Jesús Adrián Romero"], year: null,
+    originalKey: "G", chartKey: "G", timeSignature: "4/4", bpm: null,
+    sections: [
+      { label: "Intro", chords: ["G", "C", "G", "C"] },
+      { label: "Verso", chords: ["G", "C", "G", "Am", "D"], repeat: 2 },
+      { label: "Coro", chords: ["G", "C", "G", "C", "Am", "D"], repeat: 2 },
+      { label: "Final", chords: ["G", "C", "G"] },
+    ],
+    themes: ["adoracion"],
+    about: "Una de las canciones más sencillas de Jesús Adrián Romero en lo armónico: I, IV, ii y V en Sol. Su encanto está en el ritmo tranquilo y en dejar espacio a la melodía, sin acordes de paso que distraigan.",
+    tips: [
+      "Con solo cuatro acordes abiertos es ideal para enseñar a un guitarrista nuevo.",
+      "Prueba Cadd9 en lugar de C y deja sonar la cuerda de Si en el tercer traste en G para un color más moderno.",
+      "Tócala suave, casi como canción de cuna; el final puede quedar solo en G sostenido.",
+    ],
+    updatedAt: REVIEWED,
+  },
+  {
+    slug: "tu-estas-aqui", title: "Tú estás aquí", originalTitle: null, artistSlug: "jesus-adrian-romero",
+    writers: ["Jesús Adrián Romero"], year: null,
+    originalKey: "E", chartKey: "E", timeSignature: "4/4", bpm: null,
+    sections: [
+      { label: "Intro", chords: ["E", "C#m", "A", "B"] },
+      { label: "Verso", chords: ["E", "C#m", "A", "E", "B", "E", "C#m", "A", "E", "B"], repeat: 2 },
+      { label: "Coro", chords: ["C#m", "A", "E", "B"], repeat: 4 },
+      { label: "Final", chords: ["E", "C#m", "A", "B", "E"] },
+    ],
+    themes: ["adoracion", "fe"],
+    about: "Balada en Mi que usa solo los cuatro acordes principales de la tonalidad. El coro arranca en el vi (C#m) y repite vi – IV – I – V, un ciclo que se puede sostener mucho tiempo en un momento de ministración.",
+    tips: [
+      "Asus2 en lugar de A y Esus4 de adorno en E le dan el sonido acústico de la grabación.",
+      "El coro se puede repetir libremente: baja a solo piano en una vuelta y vuelve a subir.",
+      "Si el C#m y el B con cejilla son difíciles, usa capo 4 y formas de Do (C – Am – F – G).",
+    ],
+    updatedAt: REVIEWED,
+  },
+  {
+    slug: "me-robaste-el-corazon", title: "Me robaste el corazón", originalTitle: null, artistSlug: "alex-campos",
+    writers: [], year: null,
+    originalKey: "C", chartKey: "C", timeSignature: "4/4", bpm: null,
+    sections: [
+      { label: "Intro", chords: ["C", "G", "Am", "F", "G"] },
+      { label: "Verso", chords: ["C", "G", "Am", "G", "C", "G", "Am", "G"], repeat: 2 },
+      { label: "Coro", chords: ["C", "G", "Dm", "Am", "Am/B"], repeat: 4 },
+      { label: "Final", chords: ["C", "G", "Am", "G", "C"] },
+    ],
+    themes: ["adoracion", "gratitud"],
+    about: "Pop-balada en Do. El verso alterna I – V – vi – V y el coro pasa por el ii (Dm) y el vi; el Am/B al final de cada frase es un bajo que sube A – B – C para volver con fuerza al tónico.",
+    tips: [
+      "El Am/B es solo un paso de bajo: el guitarrista puede mantener Am y dejar que el bajista haga la subida.",
+      "Un rasgueo de balada pop con acento en el 2 y el 4 le queda muy bien.",
+      "Funciona como canción de respuesta después de la prédica, en un tono cómodo para casi todas las voces.",
+    ],
+    updatedAt: REVIEWED,
+  },
+  {
+    slug: "al-taller-del-maestro", title: "Al taller del maestro", originalTitle: null, artistSlug: "alex-campos",
+    writers: [], year: 2002,
+    originalKey: "C", chartKey: "C", timeSignature: "4/4", bpm: null,
+    sections: [
+      { label: "Intro", chords: ["C", "G", "C", "G"] },
+      { label: "Verso", chords: ["C", "G", "C", "G", "C", "G", "C", "G", "Am", "G"], repeat: 2 },
+      { label: "Coro", chords: ["C", "G", "C", "G", "Am", "G", "C", "G", "Dm", "Am", "F", "C", "Dm", "F", "Am", "G"] },
+      { label: "Interludio", chords: ["Am", "G", "Am", "G", "Am", "G", "C", "G"] },
+    ],
+    themes: ["fe"],
+    about: "Canción narrativa en Do que avanza casi toda sobre el vaivén I – V, como quien cuenta una historia. La tensión llega cuando entran Dm, Am y F: el paso por los acordes menores marca el momento más reflexivo antes de volver al tónico.",
+    tips: [
+      "Mantén el verso muy estable y sin adornos para que la historia se entienda.",
+      "El interludio Am – G repetido es buen lugar para un solo corto de guitarra o violín.",
+      "Arreglo de referencia simplificado: confirma la forma con la grabación antes de enseñarla al equipo.",
+    ],
+    updatedAt: REVIEWED,
+  },
+  {
+    slug: "supe-que-me-amabas", title: "Supe que me amabas", originalTitle: null, artistSlug: "marcela-gandara",
+    writers: [], year: 2006,
+    originalKey: "Bb", chartKey: "A", timeSignature: "4/4", bpm: null,
+    sections: [
+      { label: "Verso", chords: ["E", "Dsus2", "Asus2", "E", "Dsus2", "E", "F#m", "E", "Dsus2", "Bm", "E", "Asus2"] },
+      { label: "Pre-coro", chords: ["E", "Dsus2", "E", "F#m", "E", "Dsus2", "Bm", "Dsus2", "E"] },
+      { label: "Coro", chords: ["E", "Dsus2", "E", "F#m", "E", "Dsus2", "Bm", "E", "Asus2"], repeat: 2 },
+      { label: "Final", chords: ["Dsus2", "E", "Asus2"] },
+    ],
+    themes: ["gratitud", "adoracion"],
+    about: "Balada que casi nunca se apoya en el tónico: gira alrededor del V y del IV (E y D en este tono), con acordes suspendidos que dejan la armonía abierta. Por eso cada llegada a Asus2 se siente como un descanso.",
+    tips: [
+      "La grabación está en Si bemol: con capo 1 y estas formas de La suenas en el tono original.",
+      "Los sus2 son parte del sonido; tócalos abiertos y deja sonar las cuerdas al aire.",
+      "Ideal para un momento íntimo con piano y voz; si hay banda, que entre recién en el segundo coro.",
+    ],
+    updatedAt: REVIEWED,
+  },
+  {
+    slug: "dame-tus-ojos", title: "Dame tus ojos", originalTitle: null, artistSlug: "marcela-gandara",
+    writers: [], year: 2006,
+    originalKey: "C", chartKey: "C", timeSignature: "4/4", bpm: null,
+    sections: [
+      { label: "Intro", chords: ["C", "F", "G", "Am"] },
+      { label: "Verso", chords: ["C", "F", "C", "F", "C", "F", "C", "F"], repeat: 2 },
+      { label: "Coro", chords: ["C", "F", "C", "G", "Am", "F", "G", "C", "F", "C", "G", "Am", "F", "G"], repeat: 2 },
+      { label: "Final", chords: ["C", "F", "C"] },
+    ],
+    themes: ["adoracion", "espiritu-santo"],
+    about: "Una oración cantada en Do que en el verso solo alterna I y IV, como una respiración. El coro abre con V – vi y vuelve por IV – V, una cadencia que la congregación sigue sin esfuerzo.",
+    tips: [
+      "Si hay dos voces, repartan el verso y canten juntos el coro, como en la grabación.",
+      "Prueba Cmaj7 y Fmaj7 en el verso para un sonido más suave.",
+      "Funciona muy bien antes de un tiempo de oración o de servicio.",
+    ],
+    updatedAt: REVIEWED,
+  },
+  {
+    slug: "eres-todopoderoso", title: "Eres todopoderoso", originalTitle: null, artistSlug: "danilo-montero",
+    writers: [], year: null,
+    originalKey: "D", chartKey: "D", timeSignature: "4/4", bpm: null,
+    sections: [
+      { label: "Verso", chords: ["Bm", "G", "D", "A", "Bm", "G", "D", "A"] },
+      { label: "Verso 2", chords: ["Bm", "G", "D", "A", "Bm", "G", "D", "F#"] },
+      { label: "Coro", chords: ["Bm", "G", "D", "A"], repeat: 4 },
+      { label: "Coro 2", chords: ["C#m", "A", "E", "B"], repeat: 4 },
+    ],
+    themes: ["jubilo", "adoracion"],
+    about: "Todo el canto gira sobre vi – IV – I – V en Re, con un solo acorde fuera de lugar: el F# mayor al cierre del segundo verso, que actúa como dominante del Bm y prepara la entrada del coro. Al final sube un tono y repite el mismo ciclo en Mi.",
+    tips: [
+      "El F# (cejilla en el segundo traste) es el gancho del arreglo: márcalo fuerte con toda la banda.",
+      "Para la modulación, haz un compás de A sostenido o un redoble y entra directo en C#m.",
+      "Buena para un bloque de celebración; también puede bajarse a tempo medio como adoración.",
+    ],
+    updatedAt: REVIEWED,
+  },
+  {
+    slug: "el-poderoso-de-israel", title: "El poderoso de Israel", originalTitle: null, artistSlug: "juan-carlos-alvarado",
+    writers: [], year: null,
+    originalKey: "Dm", chartKey: "Dm", timeSignature: "4/4", bpm: null,
+    sections: [
+      { label: "Verso", chords: ["Dm", "A7", "Dm"], repeat: 2 },
+      { label: "Coro", chords: ["Dm", "A7", "Dm", "Dm", "A7", "Dm"], repeat: 2 },
+    ],
+    themes: ["jubilo"],
+    about: "Canto de celebración en Re menor con sabor de danza hebrea. Solo usa el i y el V7: la armonía es mínima para que el ritmo, las palmas y la percusión lleven toda la energía.",
+    tips: [
+      "Acelera de forma gradual en cada repetición, al estilo de las danzas tradicionales.",
+      "El A7 debe sonar con la séptima clara; es lo que da el color de escala menor armónica.",
+      "Una pandereta o un patrón de tom en corcheas le da el carácter festivo de inmediato.",
+    ],
+    updatedAt: REVIEWED,
+  },
+  {
+    slug: "hay-momentos", title: "Hay momentos", originalTitle: null, artistSlug: "danilo-montero",
+    writers: [], year: null,
+    originalKey: "G", chartKey: "G", timeSignature: "4/4", bpm: null,
+    sections: [
+      { label: "Verso", chords: ["G", "G/F", "Esus4", "E", "Am7", "E/G#", "Am/G", "D", "B/D#", "Em", "Dm7", "G", "C", "G/B", "Am", "Dsus4", "D"] },
+      { label: "Coro", chords: ["G", "G/F", "Esus4", "E", "Am", "A/C#", "Dsus4", "D", "G", "G/F", "Esus4", "E", "Am7", "E7", "C", "G/B", "C/D", "G"], repeat: 2 },
+    ],
+    themes: ["adoracion"],
+    about: "Una de las baladas más elaboradas del repertorio en español: el bajo desciende G – F – E para llegar al E mayor (dominante del Am), y B/D# hace lo mismo hacia Em. Las dominantes secundarias y el Dm7 – G (que lleva al C) le dan un aire casi de canción de autor.",
+    tips: [
+      "Lo más importante es la línea de bajo: G – G/F – E y Am – E/G# – Am/G; si el bajo la toca bien, la guitarra puede simplificar.",
+      "Es para piano o guitarra arpegiada; evita la batería hasta el último coro.",
+      "Ensaya los acordes con barra (/) despacio y separados del resto antes de tocarla completa.",
+    ],
+    updatedAt: REVIEWED,
+  },
+  {
+    slug: "tu-fidelidad", title: "Tu fidelidad", originalTitle: null, artistSlug: "marcos-witt",
+    writers: [], year: null,
+    originalKey: "D", chartKey: "D", timeSignature: "4/4", bpm: null,
+    sections: [
+      { label: "Verso", chords: ["D", "Bm", "Em", "A", "D", "A", "Bm", "Em", "G/A", "A", "D"], repeat: 2 },
+      { label: "Verso 2", chords: ["E", "C#m", "F#m", "B", "E", "B", "C#m", "F#m", "A", "B", "E"] },
+      { label: "Final", chords: ["F", "Dm", "Gm", "C", "F", "C", "Dm", "Gm", "Bb", "C", "F"] },
+    ],
+    themes: ["fe", "gratitud"],
+    about: "Una sola frase I – vi – ii – V que se canta varias veces y sube de tono en cada vuelta: Re, Mi y Fa. El G/A (IV sobre el bajo del V) suaviza la cadencia y hace que la llegada al tónico suene cálida y no brusca.",
+    tips: [
+      "Antes de cada modulación, toca un compás del dominante del tono nuevo (B para ir a Mi, C para ir a Fa).",
+      "Si la última subida queda alta para la congregación, quédate en Mi para el final.",
+      "Encaja muy bien como canto de gratitud al terminar la Santa Cena o al dar testimonios.",
+    ],
+    updatedAt: REVIEWED,
+  },
+  {
+    slug: "sobrenatural", title: "Sobrenatural", originalTitle: null, artistSlug: "marcos-witt",
+    writers: [], year: null,
+    originalKey: "G", chartKey: "G", timeSignature: "4/4", bpm: null,
+    sections: [
+      { label: "Intro", chords: ["G", "D/F#", "Em", "C"] },
+      { label: "Verso", chords: ["Em", "D/F#", "G", "Em", "D/F#", "G", "Em", "D/F#", "G", "C"], repeat: 2 },
+      { label: "Coro", chords: ["G", "D/F#", "Em", "C", "G", "D/F#", "Em", "C", "G", "D/F#", "Em", "C", "G", "D/F#", "G/B", "C", "G"], repeat: 2 },
+      { label: "Final", chords: ["Em", "D/F#", "G", "Em", "D/F#", "G"] },
+    ],
+    themes: ["adoracion", "fe"],
+    about: "El verso sube desde el vi por el bajo E – F# – G, y el coro invierte el camino con I – V – vi – IV. Ese contraste entre una línea que sube y otra que baja es lo que hace crecer la canción sin cambiar de acordes.",
+    tips: [
+      "Los charts publicados difieren de tono (Sol o Do); confirma el tono con la grabación y ajústalo a tu voz principal.",
+      "Haz que el bajo toque F# claro en cada D/F#: es el puente entre Em y G.",
+      "El coro admite muchas repeticiones; construye desde solo teclado hasta toda la banda.",
+    ],
+    updatedAt: REVIEWED,
+  },
+];
