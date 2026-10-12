@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "";
-const ISSUES_URL = "https://github.com/samuelcastillogt/alabanzas/issues/new?title=Solicitud%20de%20retiro";
+const ISSUES_URL = "https://github.com/samuelcastillogt/acordesWebAlabanzas/issues/new?title=Solicitud%20de%20retiro";
 
 export default function TakedownPage() {
   const contact = CONTACT_EMAIL
