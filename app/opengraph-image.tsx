@@ -8,7 +8,7 @@ export default function Image() {
   return ogCard({
     eyebrow: "Cancionero de alabanza",
     title: "Acordes de alabanzas y adoración",
-    footer: "Tono original · capo · números Nashville",
+    footer: "Tono original, capo y números Nashville",
     chords: ["G", "D", "Em", "C"],
   });
 }

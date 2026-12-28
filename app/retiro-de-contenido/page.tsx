@@ -19,11 +19,10 @@ export default function TakedownPage() {
     : ISSUES_URL;
   return (
     <>
-      <SiteHeader variant="compact" />
+      <SiteHeader />
       <main className="workspace single-column">
         <article className="song-detail legal-page">
           <header className="detail-hero">
-            <p className="eyebrow">Derechos de autor</p>
             <h1>Solicitar el retiro de contenido</h1>
             <p>
               {SITE_NAME} es un recurso para músicos y equipos de alabanza: muestra los acordes, la

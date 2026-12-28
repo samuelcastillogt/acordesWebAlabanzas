@@ -56,7 +56,7 @@ export default async function ArtistPage({ params }: PageProps) {
 
   return (
     <>
-      <SiteHeader variant="compact" />
+      <SiteHeader />
       <main className="workspace single-column">
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(jsonLd)} />
         <section className="results-panel" aria-labelledby="artist-title">
@@ -67,8 +67,8 @@ export default async function ArtistPage({ params }: PageProps) {
             <span aria-hidden="true">/</span>
             <span aria-current="page">{artist.name}</span>
           </nav>
-          <p className="eyebrow">{artist.country}</p>
           <h1 id="artist-title">Acordes de {artist.name}</h1>
+          <p className="byline">{artist.country}</p>
           <p className="section-copy">{artist.about}</p>
           <SongList songs={artist.songs} showArtist={false} />
         </section>

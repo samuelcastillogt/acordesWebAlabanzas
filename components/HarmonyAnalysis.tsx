@@ -81,7 +81,6 @@ export function HarmonyAnalysis({ song, insights }: { song: Song; insights: Song
 
   return (
     <section className="analysis" aria-labelledby="analysis-title">
-      <p className="eyebrow">Análisis armónico</p>
       <h2 id="analysis-title">¿Por qué suena así {song.title}?</h2>
       <p className="section-copy">
         La partitura está en <strong>{keyLabel(song.key)} ({keySymbol(song.key)})</strong>. Estos son
@@ -105,9 +104,7 @@ export function HarmonyAnalysis({ song, insights }: { song: Song; insights: Song
                 <th scope="row" className="mono">{item.symbol}</th>
                 <td className="mono">{item.roman}</td>
                 <td className="mono">{item.nashville}</td>
-                <td>
-                  <span className={`fn-badge fn-${item.fn}`}>{FUNCTION_LABEL[item.fn]}</span>
-                </td>
+                <td>{FUNCTION_LABEL[item.fn]}</td>
               </tr>
             ))}
           </tbody>

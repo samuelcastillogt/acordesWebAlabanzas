@@ -181,9 +181,9 @@ function classify(
 }
 
 export const FUNCTION_LABEL: Record<HarmonicFunction, string> = {
-  tonica: "Tónica · reposo",
-  subdominante: "Subdominante · movimiento",
-  dominante: "Dominante · tensión",
+  tonica: "Tónica (reposo)",
+  subdominante: "Subdominante (movimiento)",
+  dominante: "Dominante (tensión)",
   prestado: "Prestado",
   secundaria: "Dominante secundaria",
   otro: "Cromático",

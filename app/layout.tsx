@@ -1,19 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Manrope, Fraunces, IBM_Plex_Mono } from "next/font/google";
+import { Libre_Franklin } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@/components/Analytics";
 import { SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/seo";
 
 const googleSiteVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
 
-const manrope = Manrope({ subsets: ["latin"], variable: "--font-ui", display: "swap" });
-const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-display", display: "swap" });
-const plexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-  display: "swap",
-  weight: ["400", "600"],
-});
+const franklin = Libre_Franklin({ subsets: ["latin"], variable: "--font-ui", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -41,14 +34,14 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fbf7ef" },
-    { media: "(prefers-color-scheme: dark)", color: "#14121c" },
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#151716" },
   ],
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es" className={`${manrope.variable} ${fraunces.variable} ${plexMono.variable}`}>
+    <html lang="es" className={franklin.variable}>
       <body>
         {children}
         <Analytics />

@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Search, X } from "lucide-react";
 
 import { THEME_LABELS, type Theme } from "@/lib/catalog";
 
@@ -21,11 +20,10 @@ export function SearchPanel({
   };
 
   return (
-    <aside className="filters-panel" aria-labelledby="filters-title">
+    <div className="filters-panel">
       <form className="search-form" role="search" action="/#alabanzas">
         <label htmlFor="song-search">Busca una alabanza</label>
         <div className="search-row">
-          <Search aria-hidden="true" />
           <input
             id="song-search"
             name="q"
@@ -36,34 +34,27 @@ export function SearchPanel({
           />
           {activeTheme ? <input type="hidden" name="tema" value={activeTheme} /> : null}
           {query || activeTheme ? (
-            <Link className="icon-button" href="/#alabanzas" aria-label="Limpiar búsqueda">
-              <X aria-hidden="true" />
-            </Link>
+            <Link className="clear-link" href="/#alabanzas">Limpiar</Link>
           ) : null}
           <button className="primary-button" type="submit">
-            <Search aria-hidden="true" />
-            <span>Buscar</span>
+            Buscar
           </button>
         </div>
       </form>
 
-      <div className="artist-tabs">
-        <h2 id="filters-title">Temas</h2>
-        <Link className={!activeTheme ? "artist-tab active" : "artist-tab"} href={themeHref()}>
-          <span>Todas</span>
-        </Link>
+      <nav className="theme-filter" aria-label="Filtrar por tema">
+        <Link href={themeHref()} aria-current={!activeTheme ? "true" : undefined}>Todas</Link>
         {themes.map(({ theme, count }) => (
           <Link
-            className={activeTheme === theme ? "artist-tab active" : "artist-tab"}
             href={themeHref(theme)}
             key={theme}
             rel="nofollow"
+            aria-current={activeTheme === theme ? "true" : undefined}
           >
-            <span>{THEME_LABELS[theme]}</span>
-            <strong>{count}</strong>
+            {THEME_LABELS[theme]} <small>{count}</small>
           </Link>
         ))}
-      </div>
-    </aside>
+      </nav>
+    </div>
   );
 }

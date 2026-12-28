@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
 
 import type { Song } from "@/lib/catalog";
 import { keySymbol } from "@/lib/harmony";
@@ -23,11 +22,8 @@ export function SongList({ songs, showArtist = true }: { songs: Song[]; showArti
               <strong>{song.title}</strong>
               {showArtist ? <small>{song.artist.name}</small> : null}
             </span>
-            <span className="song-meta">
-              <span className="key-badge" title="Tono de la partitura">{keySymbol(song.key)}</span>
-              <span className="song-progression">{song.mainProgression.slice(0, 4).join(" · ")}</span>
-            </span>
-            <ChevronRight aria-hidden="true" />
+            <span className="song-progression">{song.mainProgression.slice(0, 4).join("  ")}</span>
+            <span className="song-key" title="Tono de la partitura">{keySymbol(song.key)}</span>
           </Link>
         </li>
       ))}

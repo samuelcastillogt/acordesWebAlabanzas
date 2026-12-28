@@ -100,85 +100,69 @@ export default async function HomePage({ searchParams }: PageProps) {
 
   return (
     <>
-      <SiteHeader>
-        <dl className="hero-stats">
-          <div><dt>Alabanzas</dt><dd>{allSongs.length}</dd></div>
-          <div><dt>Artistas</dt><dd>{artists.length}</dd></div>
-          <div><dt>Tonalidades</dt><dd>{keys.length}</dd></div>
-        </dl>
-      </SiteHeader>
+      <SiteHeader />
       <main className="workspace">
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(jsonLd)} />
-        <section className="catalog-layout" id="alabanzas" aria-label="Cancionero de alabanzas">
+        <header className="page-intro">
+          <h1>Acordes de alabanzas y adoración</h1>
+          <p>
+            {allSongs.length} alabanzas para guitarra, con los acordes de cada sección, el tono
+            original y dónde poner el capo.
+          </p>
+        </header>
+
+        <section id="alabanzas" aria-labelledby="results-title">
           <SearchPanel themes={themes} query={query} activeTheme={activeTheme} />
-          <section className="results-panel" aria-labelledby="results-title">
-            <p className="eyebrow">
-              {isFiltered
-                ? `${songs.length} ${songs.length === 1 ? "resultado" : "resultados"}`
+          <h2 id="results-title">
+            {query
+              ? `Alabanzas que coinciden con “${query}”`
+              : activeTheme
+                ? `Alabanzas de ${THEME_LABELS[activeTheme as Theme] ?? "este tema"}`
                 : "Todas las alabanzas"}
-            </p>
-            <h2 id="results-title">
-              {query
-                ? `Alabanzas que coinciden con “${query}”`
-                : activeTheme
-                  ? `Alabanzas de ${THEME_LABELS[activeTheme as Theme] ?? "este tema"}`
-                  : "Elige una alabanza"}
-            </h2>
-            <p className="section-copy">
-              Cada alabanza tiene sus acordes por sección (intro, verso, coro y puente), el tono
-              original, dónde poner el capo y qué función cumple cada acorde. Toca un acorde para ver
-              su diagrama.
-            </p>
-            <SongList songs={songs} />
-          </section>
+            {isFiltered ? <small> ({songs.length})</small> : null}
+          </h2>
+          <SongList songs={songs} />
         </section>
 
-        <section className="hub-grid" aria-label="Explorar el cancionero">
-          <article className="hub-card">
-            <p className="eyebrow">Por tonalidad</p>
-            <h2>Alabanzas en el mismo tono</h2>
-            <p>Arma un bloque de adoración sin cambiar de tono entre canciones.</p>
-            <ul className="chip-links">
-              {keys.map((group) => (
-                <li key={group.slug}>
-                  <Link href={`/tonalidades/${group.slug}`}>
-                    {keyLabel(group.key)} <small>({keySymbol(group.key)}) · {group.songs.length}</small>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </article>
-          <article className="hub-card">
-            <p className="eyebrow">Por artista</p>
-            <h2>Ministerios y compositores</h2>
-            <p>Las alabanzas de cada artista, con sus tonos y progresiones.</p>
-            <ul className="chip-links">
-              {artists.map((artist) => (
-                <li key={artist.slug}>
-                  <Link href={artist.route}>
-                    {artist.name} <small>· {artist.songs.length}</small>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </article>
-          <article className="hub-card accent">
-            <p className="eyebrow">Para directores</p>
-            <h2>Ministerio de alabanza</h2>
-            <p>
-              Cómo elegir el tono para la congregación, armar el repertorio del domingo y ensayar con
-              números Nashville.
-            </p>
-            <Link className="secondary-button" href="/ministerio-de-alabanza">
-              Leer la guía
-            </Link>
-          </article>
+        <section aria-labelledby="keys-title">
+          <h2 id="keys-title">Por tonalidad</h2>
+          <p className="section-copy">Para armar un bloque de adoración sin cambiar de tono entre canciones.</p>
+          <ul className="link-columns">
+            {keys.map((group) => (
+              <li key={group.slug}>
+                <Link href={`/tonalidades/${group.slug}`}>
+                  {keyLabel(group.key)} ({keySymbol(group.key)})
+                </Link>{" "}
+                <small>{group.songs.length}</small>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section aria-labelledby="artists-title">
+          <h2 id="artists-title">Por artista</h2>
+          <ul className="link-columns">
+            {artists.map((artist) => (
+              <li key={artist.slug}>
+                <Link href={artist.route}>{artist.name}</Link> <small>{artist.songs.length}</small>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section aria-labelledby="guide-title">
+          <h2 id="guide-title">Si diriges la alabanza</h2>
+          <p className="section-copy">
+            La <Link href="/ministerio-de-alabanza">guía para el ministerio de alabanza</Link> explica
+            cómo elegir el tono para la congregación, armar el repertorio del domingo y ensayar con
+            números Nashville.
+          </p>
         </section>
 
         <ChordWeaverPromo
           placement="home"
-          title="Entiende por qué suenan así tus alabanzas"
-          description="ChordWeaver analiza cualquier progresión: te dice la tonalidad, la función de cada acorde y qué puede seguir. Ideal para preparar intros, transiciones entre canciones y momentos espontáneos."
+          title="Analiza tus progresiones en ChordWeaver"
+          description="Escribe una progresión y ChordWeaver te dice la tonalidad, la función de cada acorde y cuáles pueden seguir. Sirve para preparar intros y transiciones entre canciones."
         />
 
         <section className="faq" aria-labelledby="home-faq-title">

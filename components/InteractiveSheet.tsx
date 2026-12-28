@@ -176,10 +176,7 @@ export function InteractiveSheet({
   return (
     <section className="reader-panel" aria-labelledby="reader-title">
       <div className="reader-toolbar">
-        <div>
-          <p className="eyebrow">Lector</p>
-          <h2 id="reader-title">{title}</h2>
-        </div>
+        <h2 id="reader-title">{title}</h2>
         <div className="reader-controls">
           <div className="control-group" role="group" aria-label="Transponer">
             <span className="control-label">Tono</span>
@@ -228,7 +225,7 @@ export function InteractiveSheet({
 
       {chords.length ? (
         <div className="chord-summary">
-          <p className="control-label">Acordes de la canción · toca uno para ver el diagrama</p>
+          <p className="control-label">Toca un acorde para ver su diagrama</p>
           <div className="chord-chips">
             {chords.map((chord) =>
               renderChord(transposeToken(chord, semitones), `chip-${chord}`, "chord-chip"),
@@ -241,16 +238,18 @@ export function InteractiveSheet({
         {transposedLines.map((line, lineIndex) =>
           line.type === "blank" ? (
             <div className="sheet-blank" key={lineIndex} aria-hidden="true" />
+          ) : line.segments ? (
+            <div className="sheet-bars" key={lineIndex}>
+              {line.segments
+                .filter((segment) => segment.type === "chord")
+                .map((segment, barIndex) => (
+                  <span className="sheet-bar" key={barIndex}>
+                    {renderChord(segment.value, `${lineIndex}-${barIndex}`, "chord-token")}
+                  </span>
+                ))}
+            </div>
           ) : (
-            <pre className={`sheet-line ${line.type}`} key={lineIndex}>
-              {line.segments?.map((segment, segmentIndex) =>
-                segment.type === "chord" ? (
-                  renderChord(segment.value, `${lineIndex}-${segmentIndex}`, "chord-token")
-                ) : (
-                  <span key={`${lineIndex}-${segmentIndex}`}>{segment.value}</span>
-                ),
-              ) ?? line.value}
-            </pre>
+            <h3 className="sheet-section" key={lineIndex}>{line.value}</h3>
           ),
         )}
       </div>
@@ -267,7 +266,6 @@ export function InteractiveSheet({
           >
             <div className="chord-popover-header">
               <div>
-                <p className="eyebrow">Diagrama de acorde</p>
                 <h3 id="chord-dialog-title">{selected.label}</h3>
               </div>
               <button
@@ -298,24 +296,11 @@ function wrap(value: number): number {
   return value;
 }
 
-/** Transposes chord segments and keeps them aligned with the lyric below. */
 function transposeSegments(segments: SheetSegment[], semitones: number): SheetSegment[] {
   if (!semitones) return segments;
-
-  let drift = 0;
-  return segments.map((segment) => {
-    if (segment.type === "chord") {
-      const value = transposeToken(segment.value, semitones);
-      drift += value.length - segment.value.length;
-      return { ...segment, value };
-    }
-    if (drift !== 0 && /^\s+$/.test(segment.value)) {
-      const length = Math.max(1, segment.value.length - drift);
-      drift -= segment.value.length - length;
-      return { ...segment, value: " ".repeat(length) };
-    }
-    return segment;
-  });
+  return segments.map((segment) =>
+    segment.type === "chord" ? { ...segment, value: transposeToken(segment.value, semitones) } : segment,
+  );
 }
 
 function ChordDiagram({ shape }: { shape: ChordShape }) {

@@ -15,9 +15,9 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   const song = getSong(slug);
   if (!song) return ogCard({ eyebrow: "Acordes", title: "Alabanza", footer: "" });
   return ogCard({
-    eyebrow: `Acordes · ${song.artist.name}`,
+    eyebrow: `Acordes de ${song.artist.name}`,
     title: song.title,
-    footer: `Tono ${keySymbol(song.key)} · original ${song.originalKey}`,
+    footer: `Tono ${keySymbol(song.key)}, original ${song.originalKey}`,
     chords: song.mainProgression.slice(0, 5),
   });
 }

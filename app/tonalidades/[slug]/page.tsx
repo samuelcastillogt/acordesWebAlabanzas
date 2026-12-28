@@ -66,7 +66,7 @@ export default async function KeyPage({ params }: PageProps) {
 
   return (
     <>
-      <SiteHeader variant="compact" />
+      <SiteHeader />
       <main className="workspace single-column">
         <section className="results-panel" aria-labelledby="key-title">
           <nav className="breadcrumbs" aria-label="Ruta de navegación">
@@ -76,7 +76,6 @@ export default async function KeyPage({ params }: PageProps) {
             <span aria-hidden="true">/</span>
             <span aria-current="page">{keyLabel(group.key)}</span>
           </nav>
-          <p className="eyebrow">Tonalidad</p>
           <h1 id="key-title">Alabanzas en {label}</h1>
           <p className="section-copy">
             Estas alabanzas comparten tono, así que puedes encadenarlas en el mismo bloque sin

@@ -72,7 +72,7 @@ export default function MinistryPage() {
 
   return (
     <>
-      <SiteHeader variant="compact" />
+      <SiteHeader />
       <main className="workspace single-column">
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(jsonLd)} />
         <article className="song-detail guide">
@@ -82,17 +82,15 @@ export default function MinistryPage() {
             <span aria-current="page">Ministerio de alabanza</span>
           </nav>
           <header className="detail-hero">
-            <p className="eyebrow">Para directores y músicos</p>
             <h1>Ministerio de alabanza: guía práctica</h1>
             <p>
-              Lo que todo equipo de alabanza necesita resolver cada semana: qué cantar, en qué tono,
-              cómo unir las canciones y cómo ensayar para que el domingo la música ayude a la
-              congregación a adorar.
+              Qué cantar cada domingo, en qué tono, cómo unir las canciones y cómo ensayarlas con el
+              equipo.
             </p>
           </header>
 
           <section>
-            <h2>1. Elige el tono pensando en la congregación</h2>
+            <h2>Elige el tono pensando en la congregación</h2>
             <p>
               El tono de la grabación casi nunca es el mejor para tu iglesia: los cantantes
               profesionales llegan más alto que una congregación. Una regla útil es que la nota más
@@ -107,7 +105,7 @@ export default function MinistryPage() {
           </section>
 
           <section>
-            <h2>2. Usa el capo a tu favor</h2>
+            <h2>Usa el capo para tocar con formas abiertas</h2>
             <p>
               El capo permite tocar en tonos difíciles (Si♭, La♭, Mi♭) con formas abiertas de Sol, Re
               o Do. Cada página incluye una tabla de capo con las posiciones posibles y los acordes que
@@ -117,17 +115,18 @@ export default function MinistryPage() {
           </section>
 
           <section>
-            <h2>3. Arma el repertorio por bloques de tono</h2>
+            <h2>Arma el repertorio por bloques de tono</h2>
             <p>
               Las transiciones más naturales ocurren entre canciones en el mismo tono o en tonos
               vecinos (a una quinta de distancia). Por eso agrupamos las alabanzas por tonalidad:
             </p>
-            <ul className="chip-links">
+            <ul className="link-columns">
               {keys.map((group) => (
                 <li key={group.slug}>
                   <Link href={`/tonalidades/${group.slug}`}>
-                    {keyLabel(group.key)} ({keySymbol(group.key)}) <small>· {group.songs.length}</small>
-                  </Link>
+                    {keyLabel(group.key)} ({keySymbol(group.key)})
+                  </Link>{" "}
+                  <small>{group.songs.length}</small>
                 </li>
               ))}
               <li>
@@ -141,7 +140,7 @@ export default function MinistryPage() {
           </section>
 
           <section>
-            <h2>4. Ensaya con números, no con acordes</h2>
+            <h2>Ensaya con números, no con acordes</h2>
             <p>
               El sistema Nashville escribe la progresión como grados: 1 – 5 – 6m – 4. Cuando el
               equipo piensa en números, cambiar de tono el mismo domingo deja de ser un problema y es
@@ -151,13 +150,13 @@ export default function MinistryPage() {
           </section>
 
           <section>
-            <h2>5. Prepara intros, transiciones y momentos espontáneos</h2>
+            <h2>Prepara intros, transiciones y momentos espontáneos</h2>
             <p>
               Entre canción y canción, sostener el acorde de tónica o un pad evita silencios
               incómodos. Para los momentos espontáneos, conviene saber qué acordes pueden seguir al
-              que estás tocando sin salirte del tono. Eso es justo lo que muestra{" "}
+              que estás tocando sin salirte del tono. Puedes verlo en{" "}
               <a href={chordWeaverHref({ placement: "ministerio-texto" })}>ChordWeaver</a>: escribes
-              la progresión y te sugiere acordes, los escuchas y armas tu transición.
+              la progresión, te sugiere acordes y los escuchas antes de usarlos.
             </p>
           </section>
 

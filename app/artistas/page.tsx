@@ -17,7 +17,7 @@ export default function ArtistsPage() {
   const artists = getArtists();
   return (
     <>
-      <SiteHeader variant="compact" />
+      <SiteHeader />
       <main className="workspace single-column">
         <section className="results-panel" aria-labelledby="artists-title">
           <nav className="breadcrumbs" aria-label="Ruta de navegación">
@@ -25,20 +25,19 @@ export default function ArtistsPage() {
             <span aria-hidden="true">/</span>
             <span aria-current="page">Artistas</span>
           </nav>
-          <p className="eyebrow">Artistas</p>
           <h1 id="artists-title">Artistas de alabanza y adoración</h1>
           <p className="section-copy">
             Ministerios, bandas y compositores cuyas canciones se cantan cada domingo en iglesias de
             habla hispana.
           </p>
-          <ul className="artist-grid">
+          <ul className="index-list">
             {artists.map((artist) => (
               <li key={artist.slug}>
-                <Link className="hub-card link-card" href={artist.route}>
-                  <p className="eyebrow">{artist.country}</p>
-                  <h2>{artist.name}</h2>
-                  <p>{artist.songs.map((song) => song.title).join(" · ")}</p>
-                </Link>
+                <h2>
+                  <Link href={artist.route}>{artist.name}</Link>
+                  <small>{artist.country}</small>
+                </h2>
+                <p>{artist.songs.map((song) => song.title).join(", ")}</p>
               </li>
             ))}
           </ul>

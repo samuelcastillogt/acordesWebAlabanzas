@@ -1,5 +1,3 @@
-import { ArrowUpRight, Waypoints } from "lucide-react";
-
 import { chordWeaverHref } from "@/lib/chordweaver";
 
 export function ChordWeaverPromo({
@@ -19,15 +17,12 @@ export function ChordWeaverPromo({
 }) {
   return (
     <aside className="chordweaver-promo" aria-label="ChordWeaver">
-      <Waypoints aria-hidden="true" />
       <div>
-        <p className="eyebrow">ChordWeaver</p>
         <h2>{title}</h2>
         <p>{description}</p>
       </div>
       <a className="primary-button" href={chordWeaverHref({ placement, song, chords })}>
-        <span>{cta}</span>
-        <ArrowUpRight aria-hidden="true" />
+        {cta}
       </a>
     </aside>
   );

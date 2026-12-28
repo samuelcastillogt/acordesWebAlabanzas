@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Waypoints } from "lucide-react";
 
 import { ChordWeaverPromo } from "@/components/ChordWeaverPromo";
 import { HarmonyAnalysis, getSongInsights, type SongInsights } from "@/components/HarmonyAnalysis";
@@ -138,7 +137,7 @@ export default async function SongPage({ params }: PageProps) {
 
   return (
     <>
-      <SiteHeader variant="compact" />
+      <SiteHeader />
       <main className="workspace single-column">
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(jsonLd)} />
         <article className="song-detail">
@@ -151,11 +150,11 @@ export default async function SongPage({ params }: PageProps) {
           </nav>
 
           <header className="detail-hero">
-            <p className="eyebrow">Acordes · {song.artist.name}</p>
             <h1>{song.title}: acordes para guitarra</h1>
-            {song.originalTitle ? (
-              <p className="original-title">Versión en español de “{song.originalTitle}”</p>
-            ) : null}
+            <p className="byline">
+              {song.artist.name}
+              {song.originalTitle ? `. Versión en español de “${song.originalTitle}”` : null}
+            </p>
             <dl className="song-facts">
               <div>
                 <dt>Tono</dt>
@@ -188,10 +187,9 @@ export default async function SongPage({ params }: PageProps) {
             </dl>
             <p>{song.about}</p>
             <a
-              className="primary-button why-button"
+              className="secondary-button"
               href={chordWeaverHref({ placement: "song-hero", song: songId, chords: song.mainSequence })}
             >
-              <Waypoints aria-hidden="true" />
               ¿Por qué suena así?
             </a>
           </header>
@@ -218,9 +216,9 @@ export default async function SongPage({ params }: PageProps) {
             placement="song"
             song={songId}
             chords={song.mainSequence}
-            title={`Explora la armonía de ${song.title} en ChordWeaver`}
-            description="Pega estos acordes en ChordWeaver: escucha la progresión, mira qué acordes pueden sustituir a cada uno y descubre qué puede seguir para arreglos, intros y espontáneos."
-            cta="¿Por qué suena así?"
+            title={`${song.title} en ChordWeaver`}
+            description="Abre esta progresión en ChordWeaver para escucharla, ver qué acordes pueden sustituir a cada uno y preparar una intro o una transición."
+            cta="Abrir en ChordWeaver"
           />
 
           <section className="faq" aria-labelledby="faq-title">
